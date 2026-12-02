@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Analisa UASA & TP - SK Anak Ikan</title>
+  <title>Dashboard Analisa UASA & PBD - SK Anak Ikan</title>
   <!-- Pustaka Chart.js Utama (Cloudflare) + Sandaran Automatik (jsDelivr) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
           onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';document.head.appendChild(s);"></script>
@@ -53,7 +53,7 @@
 
     .school-logo-main {
       width: 90px; height: 90px; border-radius: 50%; object-fit: contain;
-      background: #ffffff; padding: 3px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); margin-bottom: 2px;
+      background: #ffffff; padding: 3px; box-shadow: 0 4px 14px rgba(0,0,0.28); margin-bottom: 2px;
     }
     .school-name-title {
       margin: 0; font-size: clamp(17px, 1.75vw, 25px); font-weight: 700;
@@ -94,7 +94,7 @@
     .btn-csv     { background: #e0f2fe; color: #0369a1; }
     .btn-reset   { background: #e2e8f0; color: #1e293b; }
 
-    /* Kotak Diagnostik Sambungan (Jika Google Sheet Disekat) */
+    /* Kotak Diagnostik Sambungan */
     .conn-alert {
       display: none; background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 12px;
       padding: 12px 16px; margin-bottom: 14px; color: #881337; align-items: center;
@@ -184,10 +184,9 @@
     }
     .section-head h2 { margin: 0; font-size: clamp(12.5px, 1vw, 15px); font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
     .head-right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chart-type-select { padding: 4px 8px; border-radius: 7px; border: 1px solid #93c5fd; background: #ffffff; color: #1e3a8a; font-size: 11px; font-weight: 700; cursor: pointer; outline: none; }
     .section-tag { font-size: clamp(10px, 0.74vw, 11.5px); color: var(--text-muted); background: #e0f2fe; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .analysis-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; padding: 12px 14px; align-items: stretch; }
-    .chart-box { position: relative; min-height: 260px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center; }
+    .chart-box { position: relative; min-height: 270px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center; }
 
     .table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
     table { width: 100%; border-collapse: collapse; font-size: clamp(10.5px, 0.78vw, 12px); }
@@ -246,7 +245,7 @@
     .subj-input-row span { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .subj-input-row input, .subj-input-row select, .form-field input, .form-field select { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
 
-    /* Slip Keputusan Individu */
+    /* Slip Keputusan Individu UASA & PBD */
     .slip-modal-card { background: #f1f5f9; border-radius: 14px; width: 100%; max-width: 920px; max-height: 94vh; overflow-y: auto; box-shadow: 0 24px 48px rgba(15,23,42,0.35); border-top: 5px solid #1d4ed8; }
     .slip-controls { background: #ffffff; padding: 12px 18px; border-bottom: 1px solid #cbd5e1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .slip-controls label { display: block; font-size: 11px; font-weight: 700; color: #1e3a8a; margin-bottom: 3px; }
@@ -258,7 +257,7 @@
     .slip-header { text-align: center; border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; }
     .slip-logo-img { width: 68px; height: 68px; object-fit: contain; border-radius: 50%; margin-bottom: 6px; }
     .slip-header h2 { margin: 0; font-size: 16.5px; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.4px; }
-    .slip-header p { margin: 3px 0 0; font-size: 11.5px; font-weight: 700; color: #334155; }
+    .slip-header p { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: #1e293b; letter-spacing: 0.3px; }
     .slip-info-box { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 11.5px; }
     .slip-info-row { display: flex; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .slip-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11.5px; }
@@ -318,7 +317,7 @@
   <header class="top-banner">
     <img id="mainSchoolLogo" class="school-logo-main" src="" alt="Logo SK Anak Ikan">
     <h1 class="school-name-title">SEKOLAH KEBANGSAAN ANAK IKAN</h1>
-    <p class="dashboard-main-subtitle">DASHBOARD ANALISA MARKAH UASA &amp; PENTAKSIRAN BERTERUSAN (TP)</p>
+    <p class="dashboard-main-subtitle">DASHBOARD ANALISA MARKAH UASA & PENTAKSIRAN BERTERUSAN (TP)</p>
     <p class="sync-caption">Kemaskini Terakhir Data: <span id="lastSyncText" class="fw-bold">-</span></p>
 
     <div class="action-bar no-print">
@@ -343,7 +342,7 @@
     <div>
       <div class="fw-bold">⚠️ Akses Google Sheet Disekat Oleh Tetapan Akaun (DELIMa / Privasi):</div>
       <div id="connAlertDetail" style="font-size:11.5px;margin-top:3px;">
-        Sila buka Google Sheet → <b>File → Share → Publish to web → Published content &amp; settings</b> dan <b>untick</b> kotak <i>"Require viewers to sign in..."</i>, serta pastikan butang <b>Share</b> utama ditetapkan kepada <b>Anyone with the link</b>. Anda juga boleh klik butang <b>📂 MUAT FAIL CSV</b> di atas untuk terus memaparkan data sekarang.
+        Sila buka Google Sheet → <b>File → Share → Publish to web → Published content & settings</b> dan <b>untick</b> kotak <i>"Require viewers to sign in..."</i>, serta pastikan butang <b>Share</b> utama ditetapkan kepada <b>Anyone with the link</b>. Anda juga boleh klik butang <b>📂 MUAT FAIL CSV</b> di atas untuk terus memaparkan data sekarang.
       </div>
     </div>
     <button class="btn btn-refresh" onclick="refreshFromSheet()">Cuba Semula</button>
@@ -422,18 +421,18 @@
         <div class="kpi-sub">Skala A=1 hingga E=5</div>
       </div>
       <div class="kpi-card c-coral">
-        <div class="kpi-label">Penguasaan TP5 &amp; TP6</div>
+        <div class="kpi-label">Penguasaan TP5 & TP6</div>
         <div id="kpiTpTinggi" class="kpi-val"></div>
         <div id="kpiTpSub" class="kpi-sub">Pentaksiran Berterusan</div>
       </div>
     </section>
 
-    <!-- 1. Analisa Markah -->
+    <!-- 1. Analisa Markah UASA (Carta Bar Menegak Jumlah Lulus & Gagal + Angka Atas Bar) -->
     <section class="section-card">
       <div class="section-head">
         <h2>📈 1. ANALISA MARKAH UASA MENGIKUT MATAPELAJARAN</h2>
         <div class="head-right-tools">
-          <span id="tagSubjekMode" class="section-tag">Carta Bar Menegak • Kira petak ada markah sahaja</span>
+          <span id="tagSubjekMode" class="section-tag">Carta Jumlah Lulus & Gagal • Lulus: 40–100 | Gagal: 0–39</span>
         </div>
       </div>
       <div class="analysis-layout">
@@ -459,16 +458,12 @@
       </div>
     </section>
 
-    <!-- 2. Analisa Gred -->
+    <!-- 2. Analisa Gred UASA (Carta Bar Menegak Jumlah Gred A hingga E + Angka Atas Bar) -->
     <section class="section-card">
       <div class="section-head">
         <h2>🏅 2. ANALISA GRED UASA MENGIKUT MATAPELAJARAN</h2>
         <div class="head-right-tools">
-          <select id="selChartGredType" class="chart-type-select no-print" onchange="applyFiltersAndRender()">
-            <option value="pie" selected>Carta Pai (Taburan Gred A–E)</option>
-            <option value="bar">Carta Bar Menegak</option>
-          </select>
-          <span class="section-tag">A: 80–100 | B: 65–79 | C: 50–64 | D: 40–49 | E: 0–39</span>
+          <span class="section-tag">Carta Bar Jumlah Gred A–E • A: 80–100 | B: 65–79 | C: 50–64 | D: 40–49 | E: 0–39</span>
         </div>
       </div>
       <div class="analysis-layout">
@@ -492,16 +487,12 @@
       </div>
     </section>
 
-    <!-- 3. Analisa TP -->
+    <!-- 3. Analisa Pentaksiran Berterusan (Carta Bar Menegak TP1–TP6 & TD + Angka Atas Bar) -->
     <section class="section-card">
       <div class="section-head">
-        <h2>🎯 3. ANALISA PENTAKSIRAN BERTERUSAN (TP) MENGIKUT MATAPELAJARAN</h2>
+        <h2>🎯 3. ANALISA PENTAKSIRAN BERTERUSAN MENGIKUT MATAPELAJARAN</h2>
         <div class="head-right-tools">
-          <select id="selChartTPType" class="chart-type-select no-print" onchange="applyFiltersAndRender()">
-            <option value="bar" selected>Carta Bar Menegak (TP1–TP6)</option>
-            <option value="pie">Carta Pai (Taburan TP)</option>
-          </select>
-          <span class="section-tag">Tahap Penguasaan TP1 – TP6 &amp; TD</span>
+          <span class="section-tag">Carta Bar Tahap Penguasaan TP1 – TP6 & TD</span>
         </div>
       </div>
       <div class="analysis-layout">
@@ -531,11 +522,11 @@
     <!-- 4. Senarai Penuh Data & Kedudukan -->
     <section class="section-card">
       <div class="section-head">
-        <h2>📋 4. SENARAI PENUH MARKAH, GRED, TP &amp; KEDUDUKAN MURID</h2>
+        <h2>📋 4. SENARAI PENUH MARKAH, GRED, PBD & KEDUDUKAN MURID</h2>
         <span id="senaraiCountTag" class="section-tag">0 Murid Dipaparkan</span>
       </div>
       <div class="legend-bar">
-        <span class="no-print"><span class="fw-bold" style="color:#1d4ed8;">📄 Klik Nama Murid</span> <span class="fw-normal">= Papar &amp; Print Slip Keputusan Individu</span></span>
+        <span class="no-print"><span class="fw-bold" style="color:#1d4ed8;">📄 Klik Nama Murid</span> <span class="fw-normal">= Papar & Print Slip Keputusan Individu UASA & PBD</span></span>
         <span class="no-print">•</span>
         <span><span class="badge" style="background:#fef08a;color:#854d0e;border:1px solid #eab308;">★ 99</span> <span class="fw-normal">= Markah Tertinggi Subjek Mengikut Kelas</span></span>
         <span>•</span>
@@ -606,7 +597,7 @@
           </div>
         </div>
         <div id="modalSubjHeaderLabel" class="fw-bold" style="margin-bottom:8px;color:#1e3a8a;font-size:12px;">
-          MARKAH UASA (0–100 / Biarkan kosong jika tiada markah) &amp; TAHAP PENGUASAAN (TP)
+          MARKAH UASA (0–100 / Biarkan kosong jika tiada markah) & PBD (TP)
         </div>
         <div id="modalSubjectsContainer" class="subj-form-grid"></div>
       </div>
@@ -617,11 +608,11 @@
     </div>
   </div>
 
-  <!-- Modal Slip Keputusan Individu Murid -->
+  <!-- Modal SLIP KEPUTUSAN INDIVIDU UASA & PBD -->
   <div id="slipModal" class="modal-backdrop no-print">
     <div id="slipModalCard" class="slip-modal-card">
       <div class="modal-header" style="background:#ffffff;">
-        <h3>📄 Slip Keputusan Individu UASA &amp; TP</h3>
+        <h3>📄 SLIP KEPUTUSAN INDIVIDU UASA & PBD</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div class="zoom-group light" title="Zoom In / Zoom Out Slip">
             <button type="button" class="zoom-btn" onclick="adjustSlipZoom(-10)">−</button>
@@ -664,7 +655,7 @@
           <div class="slip-header">
             <img id="slipSchoolLogo" class="slip-logo-img" src="" alt="Logo SK Anak Ikan">
             <h2 id="viewSekolah">SEKOLAH KEBANGSAAN ANAK IKAN</h2>
-            <p>SLIP PELAPORAN UJIAN AKHIR SESI AKADEMIK (UASA) &amp; PENTAKSIRAN BERTERUSAN (TP)</p>
+            <p>SLIP KEPUTUSAN INDIVIDU UASA & PBD</p>
           </div>
 
           <div class="slip-info-box">
@@ -681,7 +672,7 @@
                 <th class="text-left">MATAPELAJARAN</th>
                 <th style="width:95px;">MARKAH UASA</th>
                 <th style="width:75px;">GRED</th>
-                <th style="width:95px;">TAHAP (TP)</th>
+                <th style="width:95px;">PBD</th>
                 <th class="text-left" style="width:145px;">TAFSIRAN PENCAPAIAN</th>
               </tr>
             </thead>
@@ -766,6 +757,31 @@
       Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
     }
 
+    // Plugin Terbina Dalam Untuk Memaparkan Angka Di Atas Setiap Bar (Tidak Perlu CDN Tambahan)
+    const barTopLabelsPlugin = {
+      id: 'barTopLabelsPlugin',
+      afterDatasetsDraw(chart) {
+        if (chart.config.type !== 'bar') return;
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = 'bold 11px Arial, Helvetica, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillStyle = '#0f172a';
+
+        chart.data.datasets.forEach((dataset, datasetIdx) => {
+          const meta = chart.getDatasetMeta(datasetIdx);
+          if (meta.hidden) return;
+          meta.data.forEach((bar, index) => {
+            const val = dataset.data[index];
+            if (val === null || val === undefined || val === '') return;
+            ctx.fillText(String(val), bar.x, bar.y - 4);
+          });
+        });
+        ctx.restore();
+      }
+    };
+
     const BUILTIN_SKAI_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260">
         <defs>
@@ -832,7 +848,7 @@
 
     function normStr(s) { return String(s || '').toUpperCase().replace(/\s+/g, ' ').trim(); }
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
     }
     function isInsideAppsScript() { return typeof google !== 'undefined' && google.script && google.script.run; }
 
@@ -1119,7 +1135,7 @@
           }
         } catch (e3) { console.warn('Laluan 3 gagal:', e3.message); }
 
-        // Laluan 4: Laluan Proksi CORS (Mengatasi masalah redirect 307 Google CSV di pelayar mudah alih)
+        // Laluan 4: Laluan Proksi CORS
         showLoader('Langkah 4/4: Mencuba laluan proksi CSV...');
         const proxyUrls = [
           'https://api.allorigins.win/raw?url=' + encodeURIComponent(PUBLISHED_CSV_URL),
@@ -1135,7 +1151,6 @@
           } catch (e4) { console.warn('Proksi gagal:', e4.message); }
         }
 
-        // Jika kesemua 4 laluan ditolak oleh Google (kerana tetapan DELIMa), tutup loader & paparkan panduan
         document.getElementById('connAlert').classList.add('show');
         showToast('Akses Google Sheet masih dikunci. Sila lihat panduan merah di atas.', true);
       } finally {
@@ -1419,8 +1434,8 @@
         if (rowEl) rowEl.style.display = (isT1 && !s.tahap1) ? 'none' : 'grid';
       });
       document.getElementById('modalSubjHeaderLabel').textContent = isT1
-        ? 'MARKAH UASA & TP TAHAP 1 (6 SUBJEK — Biarkan kosong jika tiada markah)'
-        : 'MARKAH UASA & TP TAHAP 2 (11 SUBJEK — Biarkan kosong jika tiada markah)';
+        ? 'MARKAH UASA & PBD TAHAP 1 (6 SUBJEK — Biarkan kosong jika tiada markah)'
+        : 'MARKAH UASA & PBD TAHAP 2 (11 SUBJEK — Biarkan kosong jika tiada markah)';
     }
 
     function enrichGlobalMetrics() {
@@ -1506,7 +1521,7 @@
 
       const darjahSet = [...new Set(rawStudents.map(s => s.darjah))].sort((a, b) => Number(a) - Number(b));
       fDarjah.innerHTML = `
-        <option value="ALL">Semua Darjah (Tahap 1 &amp; 2)</option>
+        <option value="ALL">Semua Darjah (Tahap 1 & 2)</option>
         <option value="TAHAP_1">Tahap 1 Sahaja (Darjah 1 – 3)</option>
         <option value="TAHAP_2">Tahap 2 Sahaja (Darjah 4 – 6)</option>
       ` + darjahSet.map(d => `<option value="${d}">Darjah ${d}</option>`).join('');
@@ -1585,8 +1600,8 @@
       const activeSubjects = selSubjek === 'ALL' ? baseSubjects : baseSubjects.filter(s => s.key === selSubjek);
 
       document.getElementById('tagSubjekMode').textContent = tahap1Only
-        ? 'Mod Tahap 1 (6 Subjek Teras) • Carta Bar Menegak'
-        : 'Carta Bar Menegak • Kira petak ada markah sahaja';
+        ? 'Mod Tahap 1 (6 Subjek Teras) • Carta Jumlah Lulus & Gagal'
+        : 'Carta Jumlah Lulus & Gagal • Lulus: 40–100 | Gagal: 0–39';
 
       renderKPIs(filtered, activeSubjects);
       renderSubjectAnalyses(filtered, activeSubjects);
@@ -1642,7 +1657,8 @@
     }
 
     function renderSubjectAnalyses(students, activeSubjects) {
-      const markRows = [], gredRows = [], tpRows = [], labels = [], avgDataset = [], passDataset = [];
+      const markRows = [], gredRows = [], tpRows = [], labels = [];
+      const lulusDataset = [], gagalDataset = [];
       const overallGradeCounts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
       const overallTpCounts = { TP1: 0, TP2: 0, TP3: 0, TP4: 0, TP5: 0, TP6: 0, TD: 0 };
 
@@ -1681,8 +1697,8 @@
           const pctLulus = ((lulus / ambil) * 100).toFixed(1);
           const gpmp = (gpSum / ambil).toFixed(2);
 
-          avgDataset.push(Number(avg));
-          passDataset.push(Number(pctLulus));
+          lulusDataset.push(lulus);
+          gagalDataset.push(gagal);
 
           const fmtPct = cnt => `<span class="fw-bold">${cnt}</span> <span class="fw-normal" style="color:#64748b;">(${((cnt / ambil) * 100).toFixed(1)}%)</span>`;
 
@@ -1712,8 +1728,8 @@
             </tr>
           `);
         } else {
-          avgDataset.push(null);
-          passDataset.push(null);
+          lulusDataset.push(null);
+          gagalDataset.push(null);
           markRows.push(`<tr><td class="text-left"><span class="fw-bold">${sub.short}</span> - <span class="fw-normal">${sub.name}</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`);
           gredRows.push(`<tr><td class="text-left"><span class="fw-bold">${sub.short}</span> - <span class="fw-normal">${sub.name}</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`);
         }
@@ -1746,11 +1762,11 @@
       document.getElementById('tbAnalisaGred').innerHTML = gredRows.join('');
       document.getElementById('tbAnalisaTP').innerHTML = tpRows.join('');
 
-      renderCharts(labels, avgDataset, passDataset, overallGradeCounts, overallTpCounts);
+      renderCharts(labels, lulusDataset, gagalDataset, overallGradeCounts, overallTpCounts);
     }
 
-    // Carta dilindungi supaya jadual tetap muncul walaupun CDN Chart.js lambat/disekat
-    function renderCharts(labels, avgDataset, passDataset, overallGradeCounts, overallTpCounts) {
+    // Kesemua 3 Carta Bar Menegak Lengkap Dengan Angka Di Atas Bar
+    function renderCharts(labels, lulusDataset, gagalDataset, overallGradeCounts, overallTpCounts) {
       if (typeof Chart === 'undefined') return;
       try {
         Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
@@ -1758,118 +1774,122 @@
         if (chartInstances.gred) chartInstances.gred.destroy();
         if (chartInstances.tp) chartInstances.tp.destroy();
 
-        const gredChartType = document.getElementById('selChartGredType').value || 'pie';
-        const tpChartType = document.getElementById('selChartTPType').value || 'bar';
-
+        // 1. Carta Analisa Markah UASA: Jumlah Lulus & Jumlah Gagal (Angka Di Atas Bar)
         chartInstances.markah = new Chart(document.getElementById('chartMarkah'), {
           type: 'bar',
+          plugins: [barTopLabelsPlugin],
           data: {
             labels: labels,
             datasets: [
-              { label: 'Purata Markah (%)', data: avgDataset, backgroundColor: '#2563eb', borderRadius: 5 },
-              { label: '% Lulus (A–D)', data: passDataset, backgroundColor: '#10b981', borderRadius: 5 }
+              { label: 'Jumlah Lulus', data: lulusDataset, backgroundColor: '#10b981', borderRadius: 5 },
+              { label: 'Jumlah Gagal', data: gagalDataset, backgroundColor: '#ef4444', borderRadius: 5 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             animation: { duration: 250 },
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } },
-            scales: { x: { stacked: false }, y: { stacked: false, beginAtZero: true, max: 100 } }
+            layout: { padding: { top: 20 } },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } }
+            },
+            scales: {
+              x: { stacked: false },
+              y: { stacked: false, beginAtZero: true, grace: '18%', ticks: { precision: 0 } }
+            }
           }
         });
 
-        const gradeLabels = ['Gred A (80-100)', 'Gred B (65-79)', 'Gred C (50-64)', 'Gred D (40-49)', 'Gred E (0-39)'];
-        const gradeValues = [overallGradeCounts.A, overallGradeCounts.B, overallGradeCounts.C, overallGradeCounts.D, overallGradeCounts.E];
+        // 2. Carta Analisa Gred UASA: Carta Bar Menegak Jumlah Gred A hingga E (Angka Di Atas Bar)
+        const gradeValues = [
+          overallGradeCounts.A,
+          overallGradeCounts.B,
+          overallGradeCounts.C,
+          overallGradeCounts.D,
+          overallGradeCounts.E
+        ];
         const gradeColors = ['#16a34a', '#2563eb', '#f59e0b', '#fb923c', '#e11d48'];
 
-        if (gredChartType === 'pie') {
-          chartInstances.gred = new Chart(document.getElementById('chartGred'), {
-            type: 'pie',
-            data: {
-              labels: gradeLabels,
-              datasets: [{ data: gradeValues, backgroundColor: gradeColors, borderColor: '#ffffff', borderWidth: 2 }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              animation: { duration: 250 },
-              plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10.5, weight: 'bold' } } },
-                tooltip: {
-                  callbacks: {
-                    label: ctx => {
-                      const tot = gradeValues.reduce((a, b) => a + b, 0);
-                      const val = ctx.parsed || 0;
-                      return ` ${ctx.label}: ${val} (${tot > 0 ? ((val / tot) * 100).toFixed(1) : '0.0'}%)`;
-                    }
-                  }
-                }
+        chartInstances.gred = new Chart(document.getElementById('chartGred'), {
+          type: 'bar',
+          plugins: [barTopLabelsPlugin],
+          data: {
+            labels: ['Gred A', 'Gred B', 'Gred C', 'Gred D', 'Gred E'],
+            datasets: [{
+              label: 'Jumlah Gred',
+              data: gradeValues,
+              backgroundColor: gradeColors,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 250 },
+            layout: { padding: { top: 20 } },
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Jumlah Skor Mengikut Gred (A – E)',
+                position: 'bottom',
+                font: { size: 11, weight: 'bold' },
+                color: '#334155'
               }
-            }
-          });
-        } else {
-          chartInstances.gred = new Chart(document.getElementById('chartGred'), {
-            type: 'bar',
-            data: {
-              labels: ['Gred A', 'Gred B', 'Gred C', 'Gred D', 'Gred E'],
-              datasets: [{ label: 'Bilangan Skor Mengikut Gred', data: gradeValues, backgroundColor: gradeColors, borderRadius: 6 }]
             },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              animation: { duration: 250 },
-              plugins: { legend: { display: false } },
-              scales: { x: { stacked: false }, y: { stacked: false, beginAtZero: true, ticks: { precision: 0 } } }
+            scales: {
+              x: { stacked: false },
+              y: { stacked: false, beginAtZero: true, grace: '18%', ticks: { precision: 0 } }
             }
-          });
-        }
+          }
+        });
 
+        // 3. Carta Analisa Pentaksiran Berterusan: Carta Bar Menegak TP1–TP6 & TD (Angka Di Atas Bar)
         const tpLabels = ['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6', 'TD'];
-        const tpValues = [overallTpCounts.TP1, overallTpCounts.TP2, overallTpCounts.TP3, overallTpCounts.TP4, overallTpCounts.TP5, overallTpCounts.TP6, overallTpCounts.TD];
+        const tpValues = [
+          overallTpCounts.TP1,
+          overallTpCounts.TP2,
+          overallTpCounts.TP3,
+          overallTpCounts.TP4,
+          overallTpCounts.TP5,
+          overallTpCounts.TP6,
+          overallTpCounts.TD
+        ];
         const tpColors = ['#ef4444', '#f97316', '#eab308', '#3b82f6', '#10b981', '#7c3aed', '#94a3b8'];
 
-        if (tpChartType === 'pie') {
-          chartInstances.tp = new Chart(document.getElementById('chartTP'), {
-            type: 'pie',
-            data: {
-              labels: tpLabels,
-              datasets: [{ data: tpValues, backgroundColor: tpColors, borderColor: '#ffffff', borderWidth: 2 }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              animation: { duration: 250 },
-              plugins: {
-                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
-                tooltip: {
-                  callbacks: {
-                    label: ctx => {
-                      const tot = tpValues.reduce((a, b) => a + b, 0);
-                      const val = ctx.parsed || 0;
-                      return ` ${ctx.label}: ${val} (${tot > 0 ? ((val / tot) * 100).toFixed(1) : '0.0'}%)`;
-                    }
-                  }
-                }
+        chartInstances.tp = new Chart(document.getElementById('chartTP'), {
+          type: 'bar',
+          plugins: [barTopLabelsPlugin],
+          data: {
+            labels: tpLabels,
+            datasets: [{
+              label: 'Bilangan Pencapaian TP',
+              data: tpValues,
+              backgroundColor: tpColors,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 250 },
+            layout: { padding: { top: 20 } },
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: 'Jumlah Murid Mengikut Tahap Penguasaan (TP)',
+                position: 'bottom',
+                font: { size: 11, weight: 'bold' },
+                color: '#334155'
               }
-            }
-          });
-        } else {
-          chartInstances.tp = new Chart(document.getElementById('chartTP'), {
-            type: 'bar',
-            data: {
-              labels: tpLabels,
-              datasets: [{ label: 'Bilangan Pencapaian TP', data: tpValues, backgroundColor: tpColors, borderRadius: 6 }]
             },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              animation: { duration: 250 },
-              plugins: { legend: { display: false } },
-              scales: { x: { stacked: false }, y: { stacked: false, beginAtZero: true, ticks: { precision: 0 } } }
+            scales: {
+              x: { stacked: false },
+              y: { stacked: false, beginAtZero: true, grace: '18%', ticks: { precision: 0 } }
             }
-          });
-        }
+          }
+        });
       } catch (chartErr) {
         console.warn('Carta sedang menunggu pustaka:', chartErr);
       }
@@ -1890,7 +1910,7 @@
       let headSub = `<tr>`;
       activeSubjects.forEach(s => {
         headTop += `<th colspan="3">${s.short}</th>`;
-        headSub += `<th class="th-sub">MRK</th><th class="th-sub">GRD</th><th class="th-sub">TP</th>`;
+        headSub += `<th class="th-sub">MRK</th><th class="th-sub">GRD</th><th class="th-sub">PBD</th>`;
       });
       headTop += `<th rowspan="2">JUMLAH</th><th rowspan="2">PURATA (%)</th><th rowspan="2">KDK (KELAS)</th><th rowspan="2">KDD (DARJAH)</th>${isAdmin ? '<th rowspan="2" class="no-print">TINDAKAN</th>' : ''}</tr>`;
       headSub += `</tr>`;
@@ -1944,7 +1964,7 @@
             <td class="fw-bold">${escapeHtml(st.darjah)}</td>
             <td>${escapeHtml(st.kelas)}</td>
             <td class="text-left fw-bold">
-              <span class="student-link" onclick="openSlipModal(${st.rowNumber})" title="Klik untuk papar & print Slip Keputusan Individu">
+              <span class="student-link" onclick="openSlipModal(${st.rowNumber})" title="Klik untuk papar & print SLIP KEPUTUSAN INDIVIDU UASA & PBD">
                 📄 ${escapeHtml(st.nama)}
               </span>
             </td>
@@ -2066,14 +2086,14 @@
           const img = document.createElement('img');
           img.src = origCanvas.toDataURL('image/png', 1.0);
           img.style.width = '100%';
-          img.style.height = '230px';
+          img.style.height = '240px';
           img.style.objectFit = 'contain';
           cloneCanvases[idx].parentNode.replaceChild(img, cloneCanvases[idx]);
         }
       });
 
       cloneContent.querySelectorAll('.no-print').forEach(el => el.remove());
-      openInteractivePrintWindow('Cetakan Dashboard Analisa UASA & TP - SK Anak Ikan', cloneBanner.outerHTML + cloneContent.outerHTML, mainZoomLevel, true);
+      openInteractivePrintWindow('Cetakan Dashboard Analisa UASA & PBD - SK Anak Ikan', cloneBanner.outerHTML + cloneContent.outerHTML, mainZoomLevel, true);
     }
 
     function printStudentSlip() {
@@ -2082,7 +2102,7 @@
       cloneSlip.style.zoom = 1;
       cloneSlip.style.margin = '0 auto';
       cloneSlip.style.boxShadow = 'none';
-      openInteractivePrintWindow('Slip Keputusan SK Anak Ikan - ' + currentSlipStudent.nama, cloneSlip.outerHTML, slipZoomLevel, false);
+      openInteractivePrintWindow('SLIP KEPUTUSAN INDIVIDU UASA & PBD - ' + currentSlipStudent.nama, cloneSlip.outerHTML, slipZoomLevel, false);
     }
 
     // Mode Admin (SkaiTba0078#)
@@ -2254,7 +2274,7 @@
       }
     }
 
-    // Slip Keputusan Individu Murid & Tandatangan Guru Kelas
+    // SLIP KEPUTUSAN INDIVIDU UASA & PBD Serta Tandatangan Guru Kelas
     function getGradeRemark(grade, tp) {
       if (grade === 'A') return 'Cemerlang';
       if (grade === 'B') return 'Kepujian';

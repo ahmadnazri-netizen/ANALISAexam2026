@@ -53,11 +53,11 @@
 
     .school-logo-main {
       width: 90px; height: 90px; border-radius: 50%; object-fit: contain;
-      background: #ffffff; padding: 3px; box-shadow: 0 4px 14px rgba(0,0,0.28); margin-bottom: 2px;
+      background: #ffffff; padding: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); margin-bottom: 2px;
     }
     .school-name-title {
       margin: 0; font-size: clamp(17px, 1.75vw, 25px); font-weight: 700;
-      letter-spacing: 0.8px; color: #fef08a; text-shadow: 0 2px 4px rgba(0,0,0,0.25); white-space: nowrap;
+      letter-spacing: 0.8px; color: #fef08a; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); white-space: nowrap;
     }
     .dashboard-main-subtitle { margin: 0; font-size: clamp(12px, 1.15vw, 16px); font-weight: 700; color: #ffffff; white-space: nowrap; }
     .sync-caption { margin: 0; font-size: clamp(10px, 0.8vw, 12px); color: #e0f2fe; white-space: nowrap; }
@@ -82,7 +82,7 @@
     .btn {
       border: none; border-radius: 9px; padding: 8px 13px; font-size: clamp(11px, 0.82vw, 12.5px);
       font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap; transition: transform 0.12s ease, opacity 0.12s;
+      white-space: nowrap; text-decoration: none; transition: transform 0.12s ease, opacity 0.12s;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn-refresh { background: #10b981; color: #ffffff; }
@@ -94,7 +94,18 @@
     .btn-csv     { background: #e0f2fe; color: #0369a1; }
     .btn-reset   { background: #e2e8f0; color: #1e293b; }
 
-    /* Kotak Diagnostik Sambungan */
+    /* Bar Status Muatan Tanpa Menghalang Skrin (Non-Blocking) */
+    .sync-banner {
+      display: none; background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px;
+      padding: 9px 15px; margin-bottom: 12px; color: #1e3a8a; align-items: center; gap: 10px; font-weight: 700;
+    }
+    .sync-banner.show { display: flex; }
+    .mini-spin {
+      width: 16px; height: 16px; border: 2.5px solid #bfdbfe; border-top-color: #1d4ed8;
+      border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0;
+    }
+
+    /* Kotak Diagnostik Sambungan (Jika Google Sheet Disekat) */
     .conn-alert {
       display: none; background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 12px;
       padding: 12px 16px; margin-bottom: 14px; color: #881337; align-items: center;
@@ -274,7 +285,7 @@
     .slip-sig-img-holder img { max-height: 48px; max-width: 150px; object-fit: contain; }
     .slip-sign-line { border-top: 1px dotted #334155; padding-top: 5px; }
 
-    /* Loading & Toast */
+    /* Loading (Hanya Untuk Simpanan Admin, TIDAK Aktif Semasa Mula Buka) & Toast */
     .loader-overlay { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.88); z-index: 1200; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; padding: 20px; }
     .loader-overlay.show { display: flex; }
     .spinner { width: 38px; height: 38px; border: 4px solid #bfdbfe; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
@@ -304,11 +315,11 @@
 </head>
 <body>
 
-  <!-- Overlay Loading Dengan Butang Tutup Kecemasan -->
-  <div id="loader" class="loader-overlay show no-print">
+  <!-- Overlay Tindakan Admin (TIDAK menghalang halaman semasa mula dibuka) -->
+  <div id="loader" class="loader-overlay no-print">
     <div class="spinner"></div>
-    <div id="loaderMsg" class="fw-bold" style="color:#1e3a8a;">Menyambung ke Google Sheet...</div>
-    <button type="button" class="btn btn-reset" style="margin-top:8px;font-size:11px;" onclick="hideLoader()">Tutup Skrin Muatan</button>
+    <div id="loaderMsg" class="fw-bold" style="color:#1e3a8a;">Memproses...</div>
+    <button type="button" class="btn btn-reset" style="margin-top:8px;font-size:11px;" onclick="hideLoader()">Tutup</button>
   </div>
 
   <div id="toast" class="toast no-print"></div>
@@ -317,7 +328,7 @@
   <header class="top-banner">
     <img id="mainSchoolLogo" class="school-logo-main" src="" alt="Logo SK Anak Ikan">
     <h1 class="school-name-title">SEKOLAH KEBANGSAAN ANAK IKAN</h1>
-    <p class="dashboard-main-subtitle">DASHBOARD ANALISA MARKAH UASA & PENTAKSIRAN BERTERUSAN (TP)</p>
+    <p class="dashboard-main-subtitle">DASHBOARD ANALISA MARKAH UASA &amp; PENTAKSIRAN BERTERUSAN (TP)</p>
     <p class="sync-caption">Kemaskini Terakhir Data: <span id="lastSyncText" class="fw-bold">-</span></p>
 
     <div class="action-bar no-print">
@@ -328,7 +339,7 @@
       </div>
       <button class="btn btn-refresh" onclick="refreshFromSheet()">🔄 REFRESH DATA</button>
       <button class="btn btn-print" onclick="printDashboard()">🖨️ PRINT</button>
-      <label class="btn btn-csv" style="margin:0;" title="Muat naik fail CSV secara manual jika akses internet sekolah disekat">
+      <label class="btn btn-csv" style="margin:0;" title="Muat naik fail CSV secara manual">
         📂 MUAT FAIL CSV
         <input type="file" accept=".csv,text/csv" style="display:none;" onchange="handleManualCsvUpload(event)">
       </label>
@@ -337,15 +348,24 @@
     </div>
   </header>
 
+  <!-- Bar Status Sambungan Ringan (Tidak Menghalang Skrin) -->
+  <div id="syncBanner" class="sync-banner show no-print">
+    <div class="mini-spin"></div>
+    <span id="syncBannerText">Sedang menarik data terkini daripada Google Sheet...</span>
+  </div>
+
   <!-- Kotak Diagnostik (Hanya muncul jika Google Sheet menyekat akses luar) -->
   <div id="connAlert" class="conn-alert no-print">
-    <div>
-      <div class="fw-bold">⚠️ Akses Google Sheet Disekat Oleh Tetapan Akaun (DELIMa / Privasi):</div>
-      <div id="connAlertDetail" style="font-size:11.5px;margin-top:3px;">
-        Sila buka Google Sheet → <b>File → Share → Publish to web → Published content & settings</b> dan <b>untick</b> kotak <i>"Require viewers to sign in..."</i>, serta pastikan butang <b>Share</b> utama ditetapkan kepada <b>Anyone with the link</b>. Anda juga boleh klik butang <b>📂 MUAT FAIL CSV</b> di atas untuk terus memaparkan data sekarang.
+    <div style="flex:1;min-width:260px;">
+      <div class="fw-bold">⚠️ Google Sheet Menyekat Bacaan Awam (Akaun DELIMa / Sekatan Log Masuk):</div>
+      <div id="connAlertDetail" style="font-size:11.5px;margin-top:4px;line-height:1.45;">
+        Sila buka Google Sheet → <b>File → Share → Publish to web → Published content &amp; settings</b> dan <b>untick</b> kotak <i>"Require viewers to sign in with their Ministry of Education Malaysia account"</i>. Atau tekan <b>📂 MUAT FAIL CSV</b> di atas untuk memaparkan data serta-merta.
       </div>
     </div>
-    <button class="btn btn-refresh" onclick="refreshFromSheet()">Cuba Semula</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-csv" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSqT1yrzdETtEYmIizgQfIB1Zi8qm2LhKYm_f3FuKJJo-VRahRvnnVkVZucnyRuJ-HYl5nKALptRsmR/pub?gid=0&single=true&output=csv" target="_blank" rel="noopener">🔍 Uji Link CSV</a>
+      <button class="btn btn-refresh" onclick="refreshFromSheet()">Cuba Semula</button>
+    </div>
   </div>
 
   <!-- Reben Kawalan Admin -->
@@ -421,7 +441,7 @@
         <div class="kpi-sub">Skala A=1 hingga E=5</div>
       </div>
       <div class="kpi-card c-coral">
-        <div class="kpi-label">Penguasaan TP5 & TP6</div>
+        <div class="kpi-label">Penguasaan TP5 &amp; TP6</div>
         <div id="kpiTpTinggi" class="kpi-val"></div>
         <div id="kpiTpSub" class="kpi-sub">Pentaksiran Berterusan</div>
       </div>
@@ -432,7 +452,7 @@
       <div class="section-head">
         <h2>📈 1. ANALISA MARKAH UASA MENGIKUT MATAPELAJARAN</h2>
         <div class="head-right-tools">
-          <span id="tagSubjekMode" class="section-tag">Carta Jumlah Lulus & Gagal • Lulus: 40–100 | Gagal: 0–39</span>
+          <span id="tagSubjekMode" class="section-tag">Carta Jumlah Lulus &amp; Gagal • Lulus: 40–100 | Gagal: 0–39</span>
         </div>
       </div>
       <div class="analysis-layout">
@@ -492,7 +512,7 @@
       <div class="section-head">
         <h2>🎯 3. ANALISA PENTAKSIRAN BERTERUSAN MENGIKUT MATAPELAJARAN</h2>
         <div class="head-right-tools">
-          <span class="section-tag">Carta Bar Tahap Penguasaan TP1 – TP6 & TD</span>
+          <span class="section-tag">Carta Bar Tahap Penguasaan TP1 – TP6 &amp; TD</span>
         </div>
       </div>
       <div class="analysis-layout">
@@ -522,11 +542,11 @@
     <!-- 4. Senarai Penuh Data & Kedudukan -->
     <section class="section-card">
       <div class="section-head">
-        <h2>📋 4. SENARAI PENUH MARKAH, GRED, PBD & KEDUDUKAN MURID</h2>
+        <h2>📋 4. SENARAI PENUH MARKAH, GRED, PBD &amp; KEDUDUKAN MURID</h2>
         <span id="senaraiCountTag" class="section-tag">0 Murid Dipaparkan</span>
       </div>
       <div class="legend-bar">
-        <span class="no-print"><span class="fw-bold" style="color:#1d4ed8;">📄 Klik Nama Murid</span> <span class="fw-normal">= Papar & Print Slip Keputusan Individu UASA & PBD</span></span>
+        <span class="no-print"><span class="fw-bold" style="color:#1d4ed8;">📄 Klik Nama Murid</span> <span class="fw-normal">= Papar &amp; Print Slip Keputusan Individu UASA &amp; PBD</span></span>
         <span class="no-print">•</span>
         <span><span class="badge" style="background:#fef08a;color:#854d0e;border:1px solid #eab308;">★ 99</span> <span class="fw-normal">= Markah Tertinggi Subjek Mengikut Kelas</span></span>
         <span>•</span>
@@ -597,7 +617,7 @@
           </div>
         </div>
         <div id="modalSubjHeaderLabel" class="fw-bold" style="margin-bottom:8px;color:#1e3a8a;font-size:12px;">
-          MARKAH UASA (0–100 / Biarkan kosong jika tiada markah) & PBD (TP)
+          MARKAH UASA (0–100 / Biarkan kosong jika tiada markah) &amp; PBD (TP)
         </div>
         <div id="modalSubjectsContainer" class="subj-form-grid"></div>
       </div>
@@ -612,7 +632,7 @@
   <div id="slipModal" class="modal-backdrop no-print">
     <div id="slipModalCard" class="slip-modal-card">
       <div class="modal-header" style="background:#ffffff;">
-        <h3>📄 SLIP KEPUTUSAN INDIVIDU UASA & PBD</h3>
+        <h3>📄 SLIP KEPUTUSAN INDIVIDU UASA &amp; PBD</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div class="zoom-group light" title="Zoom In / Zoom Out Slip">
             <button type="button" class="zoom-btn" onclick="adjustSlipZoom(-10)">−</button>
@@ -655,7 +675,7 @@
           <div class="slip-header">
             <img id="slipSchoolLogo" class="slip-logo-img" src="" alt="Logo SK Anak Ikan">
             <h2 id="viewSekolah">SEKOLAH KEBANGSAAN ANAK IKAN</h2>
-            <p>SLIP KEPUTUSAN INDIVIDU UASA & PBD</p>
+            <p>SLIP KEPUTUSAN INDIVIDU UASA &amp; PBD</p>
           </div>
 
           <div class="slip-info-box">
@@ -747,17 +767,11 @@
     const SPREADSHEET_ID    = '1sok-Z04AWIlmxNZt0o07YDhcPDxmdbx1wMHJ03TtxAE';
     const SHEET_NAME        = 'DATA UTAMA';
 
-    // Pemasa Keselamatan Anti-Stuck: Tutup overlay secara paksa jika lebih 9 saat
-    setTimeout(function() {
-      var ldr = document.getElementById('loader');
-      if (ldr && ldr.classList.contains('show')) ldr.classList.remove('show');
-    }, 9000);
-
     if (typeof Chart !== 'undefined') {
       Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
     }
 
-    // Plugin Terbina Dalam Untuk Memaparkan Angka Di Atas Setiap Bar (Tidak Perlu CDN Tambahan)
+    // Plugin Terbina Dalam Untuk Memaparkan Angka Di Atas Setiap Bar
     const barTopLabelsPlugin = {
       id: 'barTopLabelsPlugin',
       afterDatasetsDraw(chart) {
@@ -848,9 +862,18 @@
 
     function normStr(s) { return String(s || '').toUpperCase().replace(/\s+/g, ' ').trim(); }
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     function isInsideAppsScript() { return typeof google !== 'undefined' && google.script && google.script.run; }
+
+    function setSyncStatus(show, msg) {
+      const b = document.getElementById('syncBanner');
+      const t = document.getElementById('syncBannerText');
+      if (!b) return;
+      if (msg && t) t.textContent = msg;
+      if (show) b.classList.add('show');
+      else b.classList.remove('show');
+    }
 
     function parseMark(val) {
       if (val === '' || val === null || val === undefined) return null;
@@ -870,18 +893,22 @@
       return str;
     }
 
-    // Fetch dengan Had Masa 4.5 Saat Supaya Tidak Tersekat
-    async function fetchWithTimeout(url, options, timeoutMs) {
+    // Had Masa Ketat Merangkumi Sambungan + Muat Turun Teks Penuh (Mustahil Tergantung)
+    async function fetchTextWithHardTimeout(url, options, ms) {
       const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), timeoutMs || 4500);
-      try {
-        const res = await fetch(url, { ...(options || {}), signal: controller.signal });
-        clearTimeout(id);
-        return res;
-      } catch (err) {
-        clearTimeout(id);
-        throw err;
-      }
+      return await Promise.race([
+        (async () => {
+          const res = await fetch(url, { ...(options || {}), signal: controller.signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.text();
+        })(),
+        new Promise((_, reject) =>
+          setTimeout(() => {
+            try { controller.abort(); } catch (e) {}
+            reject(new Error('Had masa tamat (' + ms + 'ms)'));
+          }, ms || 5000)
+        )
+      ]);
     }
 
     function parseCSVText(text) {
@@ -975,22 +1002,21 @@
       return { students: students, updatedAt: nowStr };
     }
 
-    async function tryFetchCsvEndpoint(url) {
-      const res = await fetchWithTimeout(url, { method: 'GET' }, 4500);
-      if (!res.ok) throw new Error('Status HTTP ' + res.status);
-      const text = await res.text();
-      const head = text.trim().slice(0, 80).toLowerCase();
+    // PENTING: Panggil URL CSV tanpa sebarang parameter tambahan &_t= supaya tidak ditolak 400 oleh Google /pub
+    async function tryFetchCsvClean(url) {
+      const text = await fetchTextWithHardTimeout(url, { method: 'GET', cache: 'no-store' }, 5000);
+      const head = text.trim().slice(0, 100).toLowerCase();
       if (head.startsWith('<!doctype') || head.startsWith('<html') || head.includes('servicelogin')) {
-        throw new Error('Google Sheet meminta log masuk (Akses DELIMa belum dibuka).');
+        throw new Error('Google Sheet meminta log masuk akaun.');
       }
       const parsed = convertRawRowsToStudents(parseCSVText(text));
       if (!parsed.students || parsed.students.length === 0) {
-        throw new Error('Tiada baris murid ditemui dalam jadual.');
+        throw new Error('Tiada rekod murid ditemui.');
       }
       return parsed;
     }
 
-    // Laluan JSONP Google Visualization (Tidak tertakluk kepada sekatan CORS pelayar)
+    // Laluan JSONP Rasmi Google Visualization (Parameter rasmi reqId di dalam tqx)
     function fetchViaGoogleGvizJSONP() {
       return new Promise((resolve, reject) => {
         const cbName = '__skaiCb_' + Math.floor(Math.random() * 1000000);
@@ -998,7 +1024,7 @@
         const timer = setTimeout(() => {
           cleanup();
           reject(new Error('Had masa JSONP tamat.'));
-        }, 4500);
+        }, 5000);
 
         function cleanup() {
           clearTimeout(timer);
@@ -1010,7 +1036,7 @@
           cleanup();
           try {
             if (!resp || resp.status === 'error' || !resp.table) {
-              return reject(new Error('Jadual JSONP kosong atau disekat.'));
+              return reject(new Error('Jadual JSONP disekat.'));
             }
             const headerRow = (resp.table.cols || []).map(c => (c && c.label) ? String(c.label).trim() : '');
             const allRows = [];
@@ -1038,15 +1064,41 @@
 
         script.onerror = () => {
           cleanup();
-          reject(new Error('Sambungan skrip JSONP disekat (403/Login).'));
+          reject(new Error('Skrip JSONP disekat.'));
         };
 
-        script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${cbName}&sheet=${encodeURIComponent(SHEET_NAME)}&headers=1&_t=${Date.now()}`;
+        const tqxParam = encodeURIComponent(`responseHandler:${cbName};reqId:${Date.now()}`);
+        script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=${tqxParam}&sheet=${encodeURIComponent(SHEET_NAME)}&headers=1`;
         document.body.appendChild(script);
       });
     }
 
-    // Muat Naik Fail CSV Secara Manual Dari Komputer/Telefon
+    async function fetchViaWebAppApi() {
+      const text = await fetchTextWithHardTimeout(`${GAS_WEB_APP_URL}?action=getData`, { method: 'GET', cache: 'no-store' }, 5000);
+      const json = JSON.parse(text);
+      const payload = json.data ? json.data : json;
+      if (!payload || !Array.isArray(payload.students) || payload.students.length === 0) {
+        throw new Error('Respons Web App tiada senarai murid.');
+      }
+      return payload;
+    }
+
+    // Pembantu Serentak (First-Success Wins — Serasi Semua Pelayar Lama & Baharu)
+    function raceFirstSuccess(promises) {
+      return new Promise((resolve, reject) => {
+        let pending = promises.length;
+        const errors = [];
+        promises.forEach(p => {
+          Promise.resolve(p).then(resolve).catch(err => {
+            errors.push(err);
+            pending--;
+            if (pending === 0) reject(new Error(errors.map(e => e.message).join(' | ')));
+          });
+        });
+      });
+    }
+
+    // Muat Naik Fail CSV Secara Manual
     function handleManualCsvUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1058,6 +1110,7 @@
             return showToast('Fail CSV tidak mengandungi rekod murid yang sah.', true);
           }
           document.getElementById('connAlert').classList.remove('show');
+          setSyncStatus(false);
           applyServerResponse(parsed, false);
           showToast(`Berjaya memuatkan ${parsed.students.length} murid daripada fail CSV!`);
         } catch (err) {
@@ -1068,27 +1121,30 @@
     }
 
     async function callBackendPost(action, bodyObj) {
-      const res = await fetchWithTimeout(GAS_WEB_APP_URL, {
+      const text = await fetchTextWithHardTimeout(GAS_WEB_APP_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: action, ...bodyObj })
       }, 8000);
-      const json = JSON.parse(await res.text());
+      const json = JSON.parse(text);
       if (!json.ok) throw new Error(json.error || 'Ralat pelayan Apps Script.');
       return json;
     }
 
-    // Pengurus Muatan Data 4 Lapisan Dengan Jaminan Anti-Stuck
+    // Pengurus Muatan Data Serentak Pantas (Maksimum 5 Saat — Mustahil Tersekat)
     async function loadAllSheetData(keepFilters, showSuccessToast) {
+      setSyncStatus(true, 'Sedang menarik data terkini daripada Google Sheet...');
       try {
         if (isInsideAppsScript()) {
           google.script.run
             .withSuccessHandler(res => {
               document.getElementById('connAlert').classList.remove('show');
+              setSyncStatus(false);
               applyServerResponse(res, keepFilters);
               if (showSuccessToast) showToast('Data Google Sheet berjaya dikemaskini!');
             })
             .withFailureHandler(err => {
+              setSyncStatus(false);
               hideLoader();
               showToast('Ralat: ' + err.message, true);
             })
@@ -1096,64 +1152,23 @@
           return;
         }
 
-        const sep = PUBLISHED_CSV_URL.includes('?') ? '&' : '?';
-        const freshCsvUrl = `${PUBLISHED_CSV_URL}${sep}_t=${Date.now()}`;
+        // Jalankan kesemua laluan secara SERENTAK — mana yang berjaya dahulu terus dipaparkan!
+        const result = await raceFirstSuccess([
+          tryFetchCsvClean(PUBLISHED_CSV_URL),
+          fetchViaGoogleGvizJSONP(),
+          fetchViaWebAppApi(),
+          tryFetchCsvClean('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(PUBLISHED_CSV_URL))
+        ]);
 
-        // Laluan 1: Tarik terus PUBLISHED_CSV_URL
-        showLoader('Langkah 1/4: Membaca pautan Publish CSV...');
-        try {
-          const d1 = await tryFetchCsvEndpoint(freshCsvUrl);
-          document.getElementById('connAlert').classList.remove('show');
-          applyServerResponse(d1, keepFilters);
-          if (showSuccessToast) showToast('Data terkini Google Sheet berjaya dimuatkan!');
-          return;
-        } catch (e1) { console.warn('Laluan 1 gagal:', e1.message); }
-
-        // Laluan 2: JSONP Google Visualization (Bebas CORS 100%)
-        showLoader('Langkah 2/4: Mencuba laluan JSONP Google Sheet...');
-        try {
-          const d2 = await fetchViaGoogleGvizJSONP();
-          document.getElementById('connAlert').classList.remove('show');
-          applyServerResponse(d2, keepFilters);
-          if (showSuccessToast) showToast('Data terkini berjaya dimuatkan!');
-          return;
-        } catch (e2) { console.warn('Laluan 2 gagal:', e2.message); }
-
-        // Laluan 3: Web App Apps Script API
-        showLoader('Langkah 3/4: Mencuba laluan Web App Apps Script...');
-        try {
-          const res3 = await fetchWithTimeout(`${GAS_WEB_APP_URL}?action=getData&_t=${Date.now()}`, { method: 'GET' }, 4500);
-          if (res3.ok) {
-            const j3 = JSON.parse(await res3.text());
-            const p3 = j3.data ? j3.data : j3;
-            if (p3 && Array.isArray(p3.students) && p3.students.length > 0) {
-              document.getElementById('connAlert').classList.remove('show');
-              applyServerResponse(p3, keepFilters);
-              if (showSuccessToast) showToast('Data Google Sheet berjaya dikemaskini!');
-              return;
-            }
-          }
-        } catch (e3) { console.warn('Laluan 3 gagal:', e3.message); }
-
-        // Laluan 4: Laluan Proksi CORS
-        showLoader('Langkah 4/4: Mencuba laluan proksi CSV...');
-        const proxyUrls = [
-          'https://api.allorigins.win/raw?url=' + encodeURIComponent(PUBLISHED_CSV_URL),
-          'https://corsproxy.io/?' + encodeURIComponent(PUBLISHED_CSV_URL)
-        ];
-        for (const pUrl of proxyUrls) {
-          try {
-            const d4 = await tryFetchCsvEndpoint(pUrl);
-            document.getElementById('connAlert').classList.remove('show');
-            applyServerResponse(d4, keepFilters);
-            if (showSuccessToast) showToast('Data terkini berjaya dimuatkan!');
-            return;
-          } catch (e4) { console.warn('Proksi gagal:', e4.message); }
-        }
-
+        document.getElementById('connAlert').classList.remove('show');
+        applyServerResponse(result, keepFilters);
+        if (showSuccessToast) showToast('Data terkini Google Sheet berjaya dikemaskini!');
+      } catch (allErr) {
+        console.warn('Semua laluan disekat:', allErr.message);
         document.getElementById('connAlert').classList.add('show');
-        showToast('Akses Google Sheet masih dikunci. Sila lihat panduan merah di atas.', true);
+        showToast('Bacaan awam Google Sheet disekat. Sila semak kotak panduan merah di atas.', true);
       } finally {
+        setSyncStatus(false);
         hideLoader();
       }
     }
@@ -1260,10 +1275,13 @@
     function getGradePoint(grade) { return ({ A: 1, B: 2, C: 3, D: 4, E: 5 })[grade] || 0; }
 
     function showLoader(msg) {
-      document.getElementById('loaderMsg').textContent = msg || 'Memproses data...';
+      document.getElementById('loaderMsg').textContent = msg || 'Memproses...';
       document.getElementById('loader').classList.add('show');
+      clearTimeout(window._safetyLoaderTimer);
+      window._safetyLoaderTimer = setTimeout(hideLoader, 8000);
     }
     function hideLoader() {
+      clearTimeout(window._safetyLoaderTimer);
       const el = document.getElementById('loader');
       if (el) el.classList.remove('show');
     }
@@ -1521,7 +1539,7 @@
 
       const darjahSet = [...new Set(rawStudents.map(s => s.darjah))].sort((a, b) => Number(a) - Number(b));
       fDarjah.innerHTML = `
-        <option value="ALL">Semua Darjah (Tahap 1 & 2)</option>
+        <option value="ALL">Semua Darjah (Tahap 1 &amp; 2)</option>
         <option value="TAHAP_1">Tahap 1 Sahaja (Darjah 1 – 3)</option>
         <option value="TAHAP_2">Tahap 2 Sahaja (Darjah 4 – 6)</option>
       ` + darjahSet.map(d => `<option value="${d}">Darjah ${d}</option>`).join('');
@@ -1767,7 +1785,10 @@
 
     // Kesemua 3 Carta Bar Menegak Lengkap Dengan Angka Di Atas Bar
     function renderCharts(labels, lulusDataset, gagalDataset, overallGradeCounts, overallTpCounts) {
-      if (typeof Chart === 'undefined') return;
+      if (typeof Chart === 'undefined') {
+        setTimeout(() => renderCharts(labels, lulusDataset, gagalDataset, overallGradeCounts, overallTpCounts), 600);
+        return;
+      }
       try {
         Chart.defaults.font.family = 'Arial, Helvetica, sans-serif';
         if (chartInstances.markah) chartInstances.markah.destroy();
@@ -1919,7 +1940,7 @@
 
       if (sorted.length === 0) {
         const colSpan = 8 + activeSubjects.length * 3 + (isAdmin ? 1 : 0);
-        document.getElementById('tbodySenarai').innerHTML = `<tr><td colspan="${colSpan}" style="padding:20px;">Tiada rekod murid sepadan dengan tapisan.</td></tr>`;
+        document.getElementById('tbodySenarai').innerHTML = `<tr><td colspan="${colSpan}" style="padding:20px;">Tiada rekod murid untuk dipaparkan.</td></tr>`;
         return;
       }
 
@@ -1988,12 +2009,12 @@
         populateDynamicFilters(keepFilters);
         applyFiltersAndRender();
       } finally {
+        setSyncStatus(false);
         hideLoader();
       }
     }
 
     function refreshFromSheet() {
-      showLoader('Menyegar semula data terkini daripada Google Sheet...');
       loadAllSheetData(true, true);
     }
 
